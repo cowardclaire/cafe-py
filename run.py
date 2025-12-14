@@ -19,5 +19,8 @@ df.drop_duplicates(subset=['OrderID'], inplace=True)
 mean_price = df['Price'].mean()
 df['Price'] = df['Price'].fillna(mean_price)
 
-print("Cleaned DataFrame:")
+df.rename(columns={'Qty': 'Quantity'}, inplace=True)
+df['Date'] = pd.to_datetime(df['Date'])
+df['Revenue'] = df['Price'] * df['Quantity']
+
 print(df)
