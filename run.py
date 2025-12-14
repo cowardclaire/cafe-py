@@ -1,0 +1,15 @@
+import numpy as np
+import pandas as pd
+
+data = {
+    'OrderID': [101, 102, 103, 104, 105, 106, 102], 
+    'Date': ['2023-10-01', '2023-10-01', '2023-10-02', '2023-10-02', '2023-10-03', '2023-10-03', '2023-10-01'],
+    'Item': ['Latte', 'Espresso', 'Latte', 'Muffin', 'Cappuccino', 'Latte', 'Espresso'],
+    'Price': [4.50, 3.00, 4.50, np.nan, 4.00, 4.50, 3.00],
+    'Qty': [1, 2, 1, 5, 2, 1, 2],
+    'Barista': ['Alice', 'Bob', 'Alice', 'Alice', 'Bob', 'Bob', 'Bob']
+}
+
+
+df = pd.DataFrame(data)
+print(df)
