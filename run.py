@@ -12,4 +12,12 @@ data = {
 
 
 df = pd.DataFrame(data)
+
+#dropping duplicates and adding in price for missing values 
+
+df.drop_duplicates(subset=['OrderID'], inplace=True)
+mean_price = df['Price'].mean()
+df['Price'] = df['Price'].fillna(mean_price)
+
+print("Cleaned DataFrame:")
 print(df)
