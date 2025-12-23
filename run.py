@@ -24,3 +24,28 @@ df['Date'] = pd.to_datetime(df['Date'])
 df['Revenue'] = df['Price'] * df['Quantity']
 
 print(df)
+
+
+df.rename(columns={'Qty': 'Quantity'}, inplace=True)
+
+df['Date'] = pd.to_datetime(df['Date'])
+
+df['Revenue'] = df['Price'] * df['Quantity']
+
+print("\nDataframe after transformations:")
+            
+
+df.drop(columns=['OrderID'], inplace=True)
+
+print(df)
+
+
+df.set_index('Date', inplace=True)
+
+print("Orders on Oct 1st, 2023:")
+print(df.loc['2023-10-01'])
+
+
+print("Orders that are bigger than $10 in revenue:")
+
+print(df.query('Revenue > 10'))
