@@ -36,3 +36,20 @@ df_2 = pd.DataFrame({'key': ['K0', 'K1', 'K2', 'K4'],
 #print(pd.merge(df_1, df_2, how='right', on='key'))
 
 #print(pd.merge(df_1, df_2, how='outer', on='key'))
+
+data = {'Product':['Bread','Bread','Milk','Milk','Milk','Butter','Butter','Butter'],
+        'Person':['Anna','Anna','Brian','John','John','Carl','Sarah','Anna'],
+        'Sales':[200,120,340,124,243,350,500,240],
+        'Quantity':[3,5,3,8,2,7,5,4],
+        'Margin':[100,20,280,50,100,67,300,200]}
+
+df = pd.DataFrame(data)
+#print(df)
+
+by_group = df.groupby(by=['Product'])
+
+for product, frame in by_group:
+  print(f"Entries for '{product}' ")
+  print("------------------------")
+  print(f"{frame} \n\n")
+
